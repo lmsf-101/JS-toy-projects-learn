@@ -14,8 +14,26 @@ let running = true;
 while (running) {
     // Accepting user input:
     guess = window.prompt(`Guess a number between ${MIN_NUMBER} and ${MAX_NUMBER}:`);
+
+    if (guess == null) break;
+
+    else if (guess.trim().length == 0)  {
+        window.alert("Please provide a number.");
+        continue;
+    }
+
     guess = Number(guess);
     console.log(guess, typeof guess);
+
+    // Check if the input is a valid number:
+
+    if(isNaN(guess)) { 
+        window.alert("Please insert a valid number!");
+        continue;
+    } else if (guess < MIN_NUMBER || guess > MAX_NUMBER) {
+        window.alert(`Invalid number (${guess}). Must be between ${MIN_NUMBER} and ${MAX_NUMBER}`);
+        continue;
+    } 
 
     running = false;
 }
