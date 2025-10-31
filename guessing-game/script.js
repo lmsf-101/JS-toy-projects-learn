@@ -33,7 +33,17 @@ while (running) {
     } else if (guess < MIN_NUMBER || guess > MAX_NUMBER) {
         window.alert(`Invalid number (${guess}). Must be between ${MIN_NUMBER} and ${MAX_NUMBER}`);
         continue;
-    } 
+    } else {
+        attempts++;
 
-    running = false;
+        if (guess < ANSWER) {
+            window.alert("Number too low! Try higher!");
+        } else if (guess > ANSWER) {
+            window.alert("Number too high! Try lower!");
+        } else {
+            window.alert(`YOU'VE GUESSED IT! ${ANSWER} was the answer! Total Attempts : ${attempts}`);
+            running = false;
+        }
+    }
+
 }
