@@ -6,15 +6,24 @@ const fahrenheitBtn = document.getElementById("fahrenheit");
 const celsiusBtn = document.getElementById("celsius");
 const result = document.getElementById("result");
 
-let temp;
+function toFahrenheit(celsius) {
+    return (celsius * (9 / 5) + 32).toFixed(1);
+}
+
+function toCelsius(fahrenheit) {
+    return ((5 / 9) * (fahrenheit - 32)).toFixed(1);
+}
 
 function convert() {
 
+    let temp = Number(textBox.value);
+
     if(fahrenheitBtn.checked) {
-        console.log("Fahrenheit radio button is selected");
+        result.textContent = `${temp}°C = ${toFahrenheit(temp)}°F`;
     } else if (celsiusBtn.checked) {
-        console.log("Celsius radio button is selected");
+        result.textContent = `${temp}°F = ${toCelsius(temp)}°C`;
     } else {
-        console.log("No button was checked.");
+        window.alert("You must select a unit first!")
+        result.textContent = "Select a Unit";
     }
 }
