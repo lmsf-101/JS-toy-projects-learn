@@ -10,6 +10,10 @@ function rollDice() {
 
     for(let i = 0; i < numberOfDice; i++) {
         const diceNum = Math.floor((Math.random() * 6) + 1);
-        console.log(`Dice #${i} : ${diceNum}`);
+        values.push(diceNum);
+        images.push(`<img src="dice-images/dice-${diceNum}.svg" alt="Dice #${diceNum}">`);
     }
+
+    diceResult.textContent = `Dice : ${values.join(" , ")}`;
+    diceImages.innerHTML = images.join(" ");
 }
