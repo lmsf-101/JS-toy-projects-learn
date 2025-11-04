@@ -38,7 +38,15 @@ div#diceResult {
     color: rgb(125, 8, 127);
 }
 
-div#diceImages img {
+div#diceImages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* div#diceImages img {
     width: 150px;
     margin: 8px;
-}
+} */
